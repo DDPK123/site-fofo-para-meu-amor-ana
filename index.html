@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para minha ammr ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-split-container">
+            <div class="loading-half loading-top">
+                <img src="foto8.jpg" alt="Ana - Parte 1">
+            </div>
+            <div class="loading-half loading-bottom">
+                <img src="foto8.jpg" alt="Ana - Parte 2">
+            </div>
+        </div>
+        <h2 class="loading-text-overlay">Preparando algo especial para você... 💜</h2>
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <div class="hearts-background"></div>
+    
+    <!-- Music Player -->
+    <div class="music-player" id="music-player">
+        <button class="music-toggle" id="music-toggle" onclick="toggleMusic()">
+            <span class="music-icon">🎵</span>
+        </button>
+        <div class="music-info" id="music-info">
+            <span class="music-title">Impossible - James Arthur</span>
+        </div>
+    </div>
+    
+    <audio id="background-music" loop>
+        <source src="impossible.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <header>
+            <h1>Para meu ammr Ana 💕</h1>
+            <p class="subtitle">Um cantinho especial cheio de carinho e amor</p>
+        </header>
+
+        <div class="games-grid">
+            <div class="game-card" onclick="openGame('hearts')">
+                <div class="card-icon">💜</div>
+                <h3>Clique nos Corações</h3>
+                <p>Clique rápido e ganhe pontos!</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('memory')">
+                <div class="card-icon">🎴</div>
+                <h3>Jogo da Memória</h3>
+                <p>Encontre os pares de corações</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('quiz')">
+                <div class="card-icon">💭</div>
+                <h3>Quiz do Amor</h3>
+                <p>Perguntas sobre nós dois</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('messages')">
+                <div class="card-icon">💌</div>
+                <h3>Mensagens Secretas</h3>
+                <p>Clique para revelar</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('fortune')">
+                <div class="card-icon">🔮</div>
+                <h3>Biscoito da Sorte</h3>
+                <p>Mensagens de amor</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('gallery')">
+                <div class="card-icon">📸</div>
+                <h3>Nossa Galeria</h3>
+                <p>Momentos especiais juntos</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('puzzle')">
+                <div class="card-icon">🧩</div>
+                <h3>Quebra-Cabeça do Amor</h3>
+                <p>Monte a frase romântica</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('spin')">
+                <div class="card-icon">🎡</div>
+                <h3>Roda do Amor</h3>
+                <p>Gire e ganhe surpresas!</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('slideshow')">
+                <div class="card-icon">🎬</div>
+                <h3>Slideshow Romântico</h3>
+                <p>Nossas memórias em movimento</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('guess')">
+                <div class="card-icon">🔍</div>
+                <h3>Adivinhe a Foto</h3>
+                <p>Descubra qual foto está borrada!</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('height')">
+                <div class="card-icon">📏</div>
+                <h3>Medidor de Fofura</h3>
+                <p>Quanto mais baixinha, mais fofa! 😄</p>
+            </div>
+
+            <div class="game-card" onclick="openGame('catch')">
+                <div class="card-icon">✏️</div>
+                <h3>Desenhe um Coração</h3>
+                <p>Desenhe e ganhe mensagens!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Jogo dos Corações -->
+    <div id="hearts-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('hearts')">&times;</span>
+            <h2>Clique nos Corações! 💜</h2>
+            <div class="hearts-score">
+                <p>Pontos: <span id="score">0</span></p>
+                <p>Tempo: <span id="timer">30</span>s</p>
+            </div>
+            <div id="hearts-game" class="hearts-game-area"></div>
+            <button class="btn-restart" onclick="restartHearts()">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <!-- Modal Jogo da Memória -->
+    <div id="memory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('memory')">&times;</span>
+            <h2>Jogo da Memória do Amor 💕</h2>
+            <div id="memory-game" class="memory-grid"></div>
+            <button class="btn-restart" onclick="restartMemory()">Reiniciar</button>
+        </div>
+    </div>
+
+    <!-- Modal Quiz -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('quiz')">&times;</span>
+            <h2>Quiz do Amor 💭</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal Mensagens -->
+    <div id="messages-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('messages')">&times;</span>
+            <h2>Mensagens para meu ammr 💌</h2>
+            <div id="messages-container" class="messages-grid"></div>
+        </div>
+    </div>
+
+    <!-- Modal Biscoito da Sorte -->
+    <div id="fortune-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('fortune')">&times;</span>
+            <h2>Biscoito da Sorte do Amor 🔮</h2>
+            <div class="fortune-container">
+                <div class="fortune-cookie" onclick="openFortune()">
+                    <div class="cookie">🥠</div>
+                    <p>Clique no biscoito!</p>
+                </div>
+                <div id="fortune-message" class="fortune-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Galeria -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content gallery-content">
+            <span class="close" onclick="closeGame('gallery')">&times;</span>
+            <h2>Nossa Galeria de Momentos 📸💜</h2>
+            <div class="photo-gallery">
+                <div class="photo-card" onclick="expandPhoto(0)">
+                    <img src="foto1.jpeg" alt="Momento especial 1">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(1)">
+                    <img src="foto2.jpeg" alt="Momento especial 2">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(2)">
+                    <img src="foto3.jpeg" alt="Momento especial 3">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(3)">
+                    <img src="foto4.jpg" alt="Momento especial 4">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(4)">
+                    <img src="foto5.jpg" alt="Momento especial 5">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(5)">
+                    <img src="foto6.jpg" alt="Momento especial 6">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(6)">
+                    <img src="foto7.jpg" alt="Momento especial 7">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+                <div class="photo-card" onclick="expandPhoto(7)">
+                    <img src="foto8.jpg" alt="Momento especial 8">
+                    <div class="photo-overlay">
+                        <p>💜 Clique para ampliar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Foto Expandida -->
+    <div id="photo-expanded-modal" class="modal photo-modal">
+        <span class="close photo-close" onclick="closeExpandedPhoto()">&times;</span>
+        <div class="photo-expanded-content">
+            <button class="photo-nav prev" onclick="navigatePhoto(-1)">❮</button>
+            <img id="expanded-photo" src="" alt="Foto expandida">
+            <button class="photo-nav next" onclick="navigatePhoto(1)">❯</button>
+        </div>
+        <p class="photo-caption" id="photo-caption"></p>
+    </div>
+
+    <!-- Modal Quebra-Cabeça -->
+    <div id="puzzle-modal" class="modal">
+        <div class="modal-content puzzle-modal-content">
+            <span class="close" onclick="closeGame('puzzle')">&times;</span>
+            <h2>Quebra-Cabeça do Amor 🧩</h2>
+            <p class="puzzle-instruction">Arraste as peças para montar a foto!</p>
+            <div class="puzzle-game-container">
+                <div id="puzzle-board" class="puzzle-board"></div>
+                <div id="puzzle-pieces-container" class="puzzle-pieces-container"></div>
+            </div>
+            <button class="btn-restart" onclick="restartPuzzle()">Nova Foto</button>
+        </div>
+    </div>
+
+    <!-- Modal Roda do Amor -->
+    <div id="spin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGame('spin')">&times;</span>
+            <h2>Roda do Amor 🎡</h2>
+            <div class="spin-container">
+                <canvas id="spin-wheel" width="400" height="400"></canvas>
+                <button id="spin-button" class="spin-btn" onclick="spinWheel()">GIRAR! 💜</button>
+            </div>
+            <div id="spin-result" class="spin-result"></div>
+        </div>
+    </div>
+
+    <!-- Modal Slideshow -->
+    <div id="slideshow-modal" class="modal">
+        <div class="modal-content slideshow-content">
+            <span class="close" onclick="closeGame('slideshow')">&times;</span>
+            <h2>Slideshow Romântico 🎬💜</h2>
+            <div class="slideshow-container">
+                <div class="slideshow-image-wrapper">
+                    <img id="slideshow-image" src="" alt="Momento especial">
+                    <div class="slideshow-caption" id="slideshow-caption"></div>
+                </div>
+                <div class="slideshow-controls">
+                    <button class="slideshow-btn" onclick="prevSlide()">❮ Anterior</button>
+                    <button class="slideshow-btn play-pause" id="play-pause-btn" onclick="toggleSlideshow()">⏸️ Pausar</button>
+                    <button class="slideshow-btn" onclick="nextSlide()">Próxima ❯</button>
+                </div>
+                <div class="slideshow-dots" id="slideshow-dots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adivinhe a Foto -->
+    <div id="guess-modal" class="modal">
+        <div class="modal-content guess-content">
+            <span class="close" onclick="closeGame('guess')">&times;</span>
+            <h2>Adivinhe a Foto 🔍💜</h2>
+            <div class="guess-game-container">
+                <div class="guess-score">
+                    <p>Pontos: <span id="guess-score">0</span></p>
+                    <p>Nível: <span id="guess-level">1</span></p>
+                </div>
+                <div class="guess-image-container">
+                    <img id="guess-image" src="" alt="Foto misteriosa">
+                    <div class="guess-blur-overlay" id="guess-blur"></div>
+                </div>
+                <div class="guess-options" id="guess-options"></div>
+                <div class="guess-feedback" id="guess-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Medidor de Fofura -->
+    <div id="height-modal" class="modal">
+        <div class="modal-content height-content">
+            <span class="close" onclick="closeGame('height')">&times;</span>
+            <h2>Medidor de Fofura 📏💜</h2>
+            <p class="height-subtitle">Quanto mais baixinha, mais fofa você é! 😄</p>
+            <div class="height-game-container">
+                <div class="height-meter-container">
+                    <div class="height-meter">
+                        <div class="height-fill" id="height-fill"></div>
+                        <div class="height-marker" id="height-marker">
+                            <span class="marker-emoji">👧</span>
+                        </div>
+                    </div>
+                    <div class="height-labels">
+                        <span>🦒 Girafa</span>
+                        <span>🧍 Normal</span>
+                        <span>🐻 Ursinho</span>
+                        <span>🐰 Coelhinho</span>
+                        <span>💜 Perfeita!</span>
+                    </div>
+                </div>
+                <button class="height-btn" onclick="measureHeight()">Medir Fofura! 📏</button>
+                <div class="height-result" id="height-result"></div>
+                <div class="height-facts" id="height-facts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Desenhe um Coração -->
+    <div id="catch-modal" class="modal">
+        <div class="modal-content catch-content">
+            <span class="close" onclick="closeGame('catch')">&times;</span>
+            <h2>Desenhe um Coração 💜✨</h2>
+            <p class="draw-instruction">Use o dedo ou mouse para desenhar um coração!</p>
+            <div class="draw-game-container">
+                <canvas id="draw-canvas" width="600" height="400"></canvas>
+                <div class="draw-controls">
+                    <button class="draw-btn" onclick="clearCanvas()">🗑️ Limpar</button>
+                    <button class="draw-btn" onclick="checkDrawing()">✨ Verificar</button>
+                    <div class="color-picker">
+                        <button class="color-btn" style="background: #a855f7;" onclick="changeColor('#a855f7')"></button>
+                        <button class="color-btn" style="background: #ec4899;" onclick="changeColor('#ec4899')"></button>
+                        <button class="color-btn" style="background: #f472b6;" onclick="changeColor('#f472b6')"></button>
+                        <button class="color-btn" style="background: #fbbf24;" onclick="changeColor('#fbbf24')"></button>
+                        <button class="color-btn" style="background: #ffffff;" onclick="changeColor('#ffffff')"></button>
+                    </div>
+                </div>
+                <div class="draw-result" id="draw-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
